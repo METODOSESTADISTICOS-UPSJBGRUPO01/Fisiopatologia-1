@@ -1,0 +1,100 @@
+---
+title: PC2-1 GRUPO01
+format: html
+INTEGRANTES: PACHERRES PACHAS EDUARDO ALEJANDRO
+             ALVARADO CHOQUE ROMINA IVANIA
+             VALDIVIA PAGAZA DAICI ILLARY
+---
+
+```{r}
+datos <- choose.files()
+```
+
+```{r}
+datos <- read.csv(datos, header = TRUE)
+```
+
+```{r}
+dim(datos)
+```
+
+## Grafico: grupo de edad
+
+```{r}
+tabla_edad <- table(datos$Grupo_edad_GR)
+barplot(tabla_edad,
+        main = "Distribucion por grupo de edad",
+        xlab = "Grupo de edad",
+        ylab = "Frecuencia")
+```
+
+```{r}
+names(datos)
+```
+
+```{r}
+barplot(table(datos$Grupo_edad_GR),
+        main = "distribucion por grupo de edad",
+        xlab = "grupo de edad",
+        ylab = "frecuencia")
+
+```
+
+## Grafico: raza afroamericana
+
+```{r}
+barplot(table(datos$Raza_afroamericana),
+        main = "distribucion de raza afroamericana",
+        xlab = "raza afroamericana",
+        ylab = "frecuencia")
+```
+
+## Grafico: Estadio T
+
+```{r}
+barplot(table(datos$Estadio_T),
+        main = "distribucion del estadio tumoral",
+        xlab = "estadio t",
+        ylab = "frecuencia")
+```
+
+## Grafico: PSA preoperatorio
+
+```{r}
+hist(datos$PSA_preoperatorio,
+     main = "distribucion del psa preoperatorio",
+     xlab = "psa preoperatorio",
+     ylab = "frecuencia")
+```
+
+Para esta actividad seleccioné un artículo científico de PubMed relacionado con nuestra base de datos. El artículo estudia la relación entre el PSA, el volumen prostático y el puntaje de Gleason en pacientes con cáncer de próstata. A partir de este artículo realizaré una presentación donde explicaré el objetivo, las variables principales, los resultados y la relación con nuestra base de datos.
+
+Prostate volumes derived from MRI and volume-adjusted serum prostate-specific antigen: correlation with Gleason score of prostate cancer
+
+```         
+**Fuente:** PubMed  
+**Enlace:** https://pubmed.ncbi.nlm.nih.gov/24147475/
+```
+
+```{r}
+install.packages("epiR")
+```
+
+```{r}
+library(epiR)
+```
+
+```{r}
+epi.sssimpleestb(
+  N = NA,
+  Py = 0.187,
+  epsilon = 0.05,
+  error = "absolute",
+  se = 1,
+  sp = 1,
+  nfractional = FALSE,
+  conf.level = 0.95
+)
+```
+
+A partir de la aplicación de la función `epi.sssimpleestb()` del paquete `epiR`, se obtuvo un tamaño de muestra de **234 participantes**, considerando una prevalencia esperada de **18,7%**, un error absoluto de **5%** y un nivel de confianza del **95%**. Este resultado permite establecer el número de participantes requerido bajo los parámetros planteados en el ejercicio y demuestra la utilidad de RStudio para realizar cálculos estadísticos de manera rápida y reproducible.
